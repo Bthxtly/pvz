@@ -1,0 +1,10 @@
+#ifndef INCLUDE_CONSTANTS_HEIGHT_HPP
+#define INCLUDE_CONSTANTS_HEIGHT_HPP
+
+enum class Height {
+  LOW,
+  NORMAL,
+  HEIGHT,
+};
+
+#endif // INCLUDE_CONSTANTS_HEIGHT_HPP
