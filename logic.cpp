@@ -21,6 +21,22 @@ Uint32 last_time = 0;
 
 bool logic() {
   Uint32 passed_time = gTimer.getTicks() - last_time;
+  passed_time *= game_speed;
+
+  // move bullets
+  for (auto it = bullets.begin(); it != bullets.end();) {
+    auto &bullet = (*it);
+    for (auto zombie : zombies) {
+      if (bullet->beat(zombie)) {
+        zombie->hurt(bullet->getDemage());
+        it = bullets.erase(it);
+        goto end_loop;
+      }
+    }
+    bullet->move(passed_time);
+    ++it;
+  end_loop:;
+  }
 
   // update plants and remove dead plants
   for (auto it = plants.begin(); it != plants.end();) {
@@ -41,18 +57,6 @@ bool logic() {
       ++it;
     } else {
       it = zombies.erase(it);
-    }
-  }
-
-  // move bullets
-  for (auto it = bullets.begin(); it != bullets.end();) {
-    auto &bullet = (*it);
-    // FIXME: only when bullet is not demaged
-    if (1) {
-      bullet->move(passed_time);
-      ++it;
-    } else {
-      it = bullets.erase(it);
     }
   }
 

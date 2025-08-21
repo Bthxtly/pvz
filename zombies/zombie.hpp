@@ -16,6 +16,8 @@ public:
   float getPosX() { return posX; }
   float getPosY() { return posY; }
 
+  void hurt(int demage) { this->hp -= demage; }
+
   // Moves the zombie
   void move(int time);
 
