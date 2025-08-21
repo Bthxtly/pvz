@@ -47,7 +47,7 @@ extern std::vector<Bullet *> bullets;
 extern std::vector<Sunshine *> sunshines;
 
 // Value of sunshine
-extern Uint32 sun;
+extern int sun;
 
 bool init();
 

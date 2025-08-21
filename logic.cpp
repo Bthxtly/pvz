@@ -15,13 +15,13 @@ extern std::vector<Plant *> plants;
 extern std::vector<Zombie *> zombies;
 extern std::vector<Bullet *> bullets;
 extern std::vector<Sunshine *> sunshines;
-extern Uint32 sun;
+extern int sun;
 
 Uint32 last_time = 0;
 int game_speed = 1;
 
 bool logic() {
-  Uint32 passed_time = gTimer.getTicks() - last_time;
+  int passed_time = gTimer.getTicks() - last_time;
   passed_time *= game_speed;
 
   // move bullets

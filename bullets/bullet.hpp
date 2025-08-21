@@ -22,7 +22,7 @@ public:
   float getPosX() { return posX; }
   float getPosY() { return posY; }
 
-  void move(Uint32 time);
+  void move(int time);
 
   // Whether the bullet beats the zombie
   bool beat(Zombie *zombie);

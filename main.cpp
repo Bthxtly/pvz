@@ -19,7 +19,7 @@ std::vector<Plant *> plants;
 std::vector<Zombie *> zombies;
 std::vector<Bullet *> bullets;
 std::vector<Sunshine *> sunshines;
-Uint32 sun = 50;
+int sun = 50;
 
 void initialize();
 bool logic();
