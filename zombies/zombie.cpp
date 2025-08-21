@@ -1,11 +1,13 @@
 #include "zombie.hpp"
 #include "../constants/ui.hpp"
 #include "../constants/velocity.hpp"
+#include "../constants/zombies.hpp"
+#include "../gui/sdl.hpp"
 
 Zombie::Zombie(float y) {
   this->posX = grassWidth;
   this->posY = y;
-  this->hp = 100;
+  this->hp = 270;
   this->velocity = Velocity::BASIC;
 }
 
@@ -13,9 +15,16 @@ Zombie::Zombie(float x, float y) : Zombie(y) { this->posX = x; }
 
 Zombie::~Zombie() { mTexture = NULL; }
 
-void Zombie::move(int time) {
+void Zombie::update(int time) {
   // Move the zombie left
   posX -= velocity * time / 1000;
+
+  // Change status
+  if (this->hp <= 90) {
+    this->mTexture = &gZombieTexture[HEADLESS_ZOMBIE];
+    this->hp -= 60 * time / 1000.;
+  } else if (this->hp <= 180)
+    this->mTexture = &gZombieTexture[ARMLESS_ZOMBIE];
 }
 
 void Zombie::render() {

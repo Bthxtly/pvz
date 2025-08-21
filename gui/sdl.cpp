@@ -114,7 +114,10 @@ bool loadMedia() {
   // Load zombie texture
   do {
     std::string zombie_name[ZOMBIE_SUM];
+    zombie_name[HEADLESS_ZOMBIE] = "headless_zombie";
+    zombie_name[ARMLESS_ZOMBIE] = "armless_zombie";
     zombie_name[NORMAL_ZOMBIE] = "normal_zombie";
+    zombie_name[CONEHEAD_ZOMBIE] = "conehead_zombie";
 
     for (int i = 0; i < ZOMBIE_SUM; ++i) {
       gZombieTexture[i].addRenderer(gRenderer);

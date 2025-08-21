@@ -56,7 +56,7 @@ bool logic() {
   for (auto it = zombies.begin(); it != zombies.end();) {
     auto &zombie = (*it);
     if (zombie->isAlive()) {
-      zombie->move(passed_time);
+      zombie->update(passed_time);
       ++it;
     } else {
       delete zombie;

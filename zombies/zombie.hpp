@@ -11,15 +11,15 @@ public:
   virtual ~Zombie();
 
   // Gets and Sets
-  int getHp() { return hp; }
+  float getHp() { return hp; }
   float getVel() { return velocity; }
   float getPosX() { return posX; }
   float getPosY() { return posY; }
 
-  void hurt(int demage) { this->hp -= demage; }
+  virtual void hurt(int demage) { this->hp -= demage; }
 
   // Moves the zombie
-  void move(int time);
+  virtual void update(int time);
 
   // Shows the Zombie on the screen
   void render();
@@ -31,7 +31,7 @@ protected:
   LTexture *mTexture;
 
   // basic proprieties
-  int hp;
+  float hp;
   float velocity;
   float posX, posY;
 };
