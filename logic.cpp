@@ -18,6 +18,7 @@ extern std::vector<Sunshine *> sunshines;
 extern Uint32 sun;
 
 Uint32 last_time = 0;
+int game_speed = 1;
 
 bool logic() {
   Uint32 passed_time = gTimer.getTicks() - last_time;
@@ -86,10 +87,14 @@ bool logic() {
       }
     }
 
-    if (e.type == SDL_KEYDOWN) {
+    if (e.type == SDL_KEYDOWN || e.type == SDL_KEYUP) {
       switch (e.key.keysym.sym) {
       case SDLK_q:
         return false;
+      case SDLK_SPACE:
+        // use space key to speed up 3 times
+        game_speed = e.type == SDL_KEYDOWN ? 3 : 1;
+        break;
       }
     }
   }
