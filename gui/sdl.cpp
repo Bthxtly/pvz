@@ -190,7 +190,6 @@ void close() {
 
 // private function used by dispaly()
 void render_sun();
-void render_cards();
 
 void display() {
   // Clear screen
@@ -246,9 +245,4 @@ void render_sun() {
   int y = cardOriginY + cardIconHeight +
           (cardLableHeight - gSunTextTexture.getHeight()) / 2;
   gSunTextTexture.render(x, y);
-}
-
-void render_cards() {
-  for (size_t i = 0; i != cards.size();)
-    cards[i]->render(++i);
 }
