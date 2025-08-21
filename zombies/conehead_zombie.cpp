@@ -11,7 +11,7 @@ void ConeheadZombie::init() {
 }
 
 void ConeheadZombie::update(int time) {
-  if (this->hp <= 370)
+  if (this->hp <= 270)
     this->mTexture = &gZombieTexture[NORMAL_ZOMBIE];
   Zombie::update(time);
 }

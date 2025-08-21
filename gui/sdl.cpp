@@ -118,6 +118,7 @@ bool loadMedia() {
     zombie_name[ARMLESS_ZOMBIE] = "armless_zombie";
     zombie_name[NORMAL_ZOMBIE] = "normal_zombie";
     zombie_name[CONEHEAD_ZOMBIE] = "conehead_zombie";
+    zombie_name[BUCKETHEAD_ZOMBIE] = "buckethead_zombie";
 
     for (int i = 0; i < ZOMBIE_SUM; ++i) {
       gZombieTexture[i].addRenderer(gRenderer);
