@@ -13,7 +13,7 @@ public:
   virtual ~Plant();
 
   // Gets and Sets
-  int getHp() { return hp; }
+  float getHp() { return hp; }
   Height getHeight() { return height; }
   float getPosX() { return posX; }
   float getPosY() { return posY; }
@@ -35,7 +35,7 @@ protected:
 
   // basic proprieties
   std::string name;
-  int hp;
+  float hp;
   Height height;
   float posX, posY;
 

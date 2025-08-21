@@ -26,6 +26,6 @@ void Sunshine::move(int time) {
   if (!clicked)
     return;
 
-  area.x -= time * disX / 1000;
-  area.y -= time * disY / 1000;
+  area.x -= time * disX / 500;
+  area.y -= time * disY / 500;
 }

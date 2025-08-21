@@ -7,6 +7,7 @@
 #include "plants/plant.hpp"
 #include "plants/sunflower.hpp"
 
+#include "zombies/conehead_zombie.hpp"
 #include "zombies/normal_zombie.hpp"
 #include "zombies/zombie.hpp"
 
@@ -33,8 +34,10 @@ int main() {
   cards.push_back(new Sunflower());
   plants.push_back(new PeaShooter(0, 3));
   plants.push_back(new PeaShooter(1, 2));
+  plants.push_back(new PeaShooter(2, 2));
   plants.push_back(new Sunflower(0, 2));
   zombies.push_back(new NormalZombie(3));
+  zombies.push_back(new ConeheadZombie(2));
 
   // Game logic
   gTimer.start();

@@ -14,7 +14,7 @@ Bullet::Bullet(float x, float y) {
 
 Bullet::~Bullet() { mTexture = NULL; }
 
-void Bullet::move(int time) { posX += 2. * time / 1000; }
+void Bullet::move(int time) { posX += 3. * time / 1000; }
 
 bool Bullet::beat(Zombie *zombie) {
   return ((fabs(this->posY - zombie->getPosY()) < 0.01) &&
