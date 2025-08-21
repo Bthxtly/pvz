@@ -30,6 +30,7 @@ bool logic() {
     for (auto zombie : zombies) {
       if (bullet->beat(zombie)) {
         zombie->hurt(bullet->getDemage());
+        delete bullet;
         it = bullets.erase(it);
         goto end_loop;
       }
@@ -46,6 +47,7 @@ bool logic() {
       plant->act(passed_time);
       ++it;
     } else {
+      delete plant;
       it = plants.erase(it);
     }
   }
@@ -57,7 +59,20 @@ bool logic() {
       zombie->move(passed_time);
       ++it;
     } else {
+      delete zombie;
       it = zombies.erase(it);
+    }
+  }
+
+  // update sunshine animation and remove reached sunshine
+  for (auto it = sunshines.begin(); it != sunshines.end();) {
+    auto &sunshine = (*it);
+    if (!sunshine->isCollected()) {
+      sunshine->move(passed_time);
+      ++it;
+    } else {
+      delete sunshine;
+      it = sunshines.erase(it);
     }
   }
 
@@ -75,14 +90,11 @@ bool logic() {
       SDL_GetMouseState(&x, &y);
 
       // if the sunshine is collected
-      for (auto it = sunshines.begin(); it != sunshines.end();) {
-        auto &sunshine = (*it);
+      for (auto sunshine : sunshines) {
         if (sunshine->isClicked(x, y)) {
-          it = sunshines.erase(it);
+          sunshine->click();
           sun += sunshine->getSun();
           break; // pick only one sunshine for every click
-        } else {
-          ++it;
         }
       }
     }

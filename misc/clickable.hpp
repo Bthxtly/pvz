@@ -24,6 +24,7 @@ public:
 protected:
   // pickable area
   SDL_Rect area;
+  bool clicked;
 
   // for rendering
   LTexture *mTexture;
