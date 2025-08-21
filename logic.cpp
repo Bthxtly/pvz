@@ -101,11 +101,19 @@ bool logic() {
 
     if (e.type == SDL_KEYDOWN || e.type == SDL_KEYUP) {
       switch (e.key.keysym.sym) {
+      // q to quit game
       case SDLK_q:
         return false;
+
+      // space key to speed up 3 times
       case SDLK_SPACE:
-        // use space key to speed up 3 times
         game_speed = e.type == SDL_KEYDOWN ? 3 : 1;
+        break;
+
+      // p to pause game: freezing game, but allowing clicks
+      case SDLK_p:
+        if (e.type == SDL_KEYDOWN)
+          game_speed = game_speed ? 0 : 1;
         break;
       }
     }
