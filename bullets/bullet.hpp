@@ -4,11 +4,7 @@
 #include "../constants/height.hpp"
 #include "../gui/texture.hpp"
 
-#include "../zombies/zombie.hpp"
-
-#include <vector>
-
-extern std::vector<Zombie *> zombies;
+#include <SDL_rect.h>
 
 class Bullet {
 public:
@@ -17,15 +13,13 @@ public:
   virtual ~Bullet();
 
   // Gets and Sets
-  int getDemage() { return demage; }
+  int getDamage() { return damage; }
   Height getHeight() { return height; }
   float getPosX() { return posX; }
   float getPosY() { return posY; }
+  const SDL_Rect *getBox() { return &collision_box; }
 
   void move(int time);
-
-  // Whether the bullet beats the zombie
-  bool beat(Zombie *zombie);
 
   // Shows the bullet on the screen
   void render();
@@ -34,8 +28,11 @@ private:
   // Texture
   LTexture *mTexture;
 
+  // used to check if a bullet hits zombie, etc.
+  SDL_Rect collision_box;
+
   // basic proprieties
-  int demage;
+  float damage;
   Height height;
   float posX, posY;
 };

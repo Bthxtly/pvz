@@ -9,15 +9,29 @@ Zombie::Zombie(float y) {
   this->posY = y;
   this->hp = 270;
   this->velocity = Velocity::BASIC;
+  this->damage = 100;
+  this->eating = false;
+
+  int box_x = grassOriginX + (posX + .25) * grassSize;
+  int box_y = grassOriginY + posY * grassSize;
+  this->collision_box = {box_x, box_y, grassSize / 2, grassSize};
 }
 
-Zombie::Zombie(float x, float y) : Zombie(y) { this->posX = x; }
+Zombie::Zombie(float x, float y) : Zombie(y) {
+  this->posX = x;
+  this->collision_box.x = grassOriginX + (posX + .25) * grassSize;
+}
 
 Zombie::~Zombie() { mTexture = NULL; }
 
 void Zombie::update(int time) {
-  // Move the zombie left
-  posX -= velocity * time / 1000;
+  if (!this->eating) {
+    // Move the zombie left
+    this->posX -= velocity * time / 1000;
+
+    // Update the collision box
+    this->collision_box.x = grassOriginX + (posX + .25) * grassSize;
+  }
 
   // Change status
   if (this->hp <= 90) {

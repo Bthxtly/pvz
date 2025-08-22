@@ -4,13 +4,17 @@
 #include <string>
 
 Plant::Plant() {
-  this->hp = 100;
+  this->hp = 300;
   this->height = Height::NORMAL;
 }
 
 Plant::Plant(float x, float y) : Plant() {
   this->posX = x;
   this->posY = y;
+
+  int box_x = grassOriginX + (posX + .25) * grassSize;
+  int box_y = grassOriginY + posY * grassSize;
+  this->collision_box = {box_x, box_y, grassSize / 2, grassSize};
 }
 
 Plant::~Plant() { mTexture = NULL; }

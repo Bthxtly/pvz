@@ -40,6 +40,9 @@ int main() {
   plants.push_back(new PeaShooter(1, 2));
   plants.push_back(new PeaShooter(2, 2));
   plants.push_back(new Sunflower(0, 2));
+  plants.push_back(new Sunflower(7, 0));
+  plants.push_back(new Sunflower(8, 2));
+  plants.push_back(new Sunflower(8, 3));
   zombies.push_back(new NormalZombie(3));
   zombies.push_back(new ConeheadZombie(2));
   zombies.push_back(new BucketheadZombie(0));

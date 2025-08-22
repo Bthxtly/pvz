@@ -1,3 +1,4 @@
+#include <SDL_rect.h>
 #include <vector>
 
 #include "gui/sdl.hpp"
@@ -17,6 +18,10 @@ extern std::vector<Bullet *> bullets;
 extern std::vector<Sunshine *> sunshines;
 extern int sun;
 
+// if two collision box is intersected
+bool isIntersected(const SDL_Rect *a, const SDL_Rect *b);
+void eat(Zombie *zombie, Plant *plant, int time);
+
 Uint32 last_time = 0;
 int game_speed = 1;
 
@@ -28,8 +33,8 @@ bool logic() {
   for (auto it = bullets.begin(); it != bullets.end();) {
     auto &bullet = (*it);
     for (auto zombie : zombies) {
-      if (bullet->beat(zombie)) {
-        zombie->hurt(bullet->getDemage());
+      if (isIntersected(bullet->getBox(), zombie->getBox())) {
+        zombie->hurt(bullet->getDamage());
         delete bullet;
         it = bullets.erase(it);
         goto end_loop;
@@ -57,6 +62,12 @@ bool logic() {
     auto &zombie = (*it);
     if (zombie->isAlive()) {
       zombie->update(passed_time);
+
+      // zombie eats plant
+      for (auto plant : plants)
+        if (isIntersected(zombie->getBox(), plant->getBox()))
+          eat(zombie, plant, passed_time);
+
       ++it;
     } else {
       delete zombie;
@@ -120,4 +131,16 @@ bool logic() {
   }
 
   return true;
+}
+
+bool isIntersected(const SDL_Rect *a, const SDL_Rect *b) {
+  return SDL_HasIntersection(a, b);
+}
+
+void eat(Zombie *zombie, Plant *plant, int time) {
+  zombie->setEating(true);
+  plant->hurt(zombie->getDamage() * time / 1000);
+
+  if (!plant->isAlive())
+    zombie->setEating(false);
 }
