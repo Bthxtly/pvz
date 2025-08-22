@@ -1,9 +1,0 @@
-#ifndef INCLUDE_BULLETS_LINEBULLET_HPP
-#define INCLUDE_BULLETS_LINEBULLET_HPP
-
-class LineBullet {
-public:
-private:
-};
-
-#endif // INCLUDE_BULLETS_LINEBULLET_HPP
