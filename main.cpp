@@ -1,5 +1,6 @@
 #include <vector>
 
+#include "constants/plants.hpp"
 #include "gui/sdl.hpp"
 #include "gui/timer.hpp"
 
@@ -14,9 +15,10 @@
 
 #include "bullets/bullet.hpp"
 
+#include "misc/card.hpp"
 #include "misc/sunshine.hpp"
 
-std::vector<Plant *> cards;
+std::vector<Card *> cards;
 std::vector<Plant *> plants;
 std::vector<Zombie *> zombies;
 std::vector<Bullet *> bullets;
@@ -31,8 +33,8 @@ int main() {
   initialize();
 
   // NOTE: only for test
-  cards.push_back(new PeaShooter());
-  cards.push_back(new Sunflower());
+  cards.push_back(new Card(PEA_SHOOTER, 1));
+  cards.push_back(new Card(SUNFLOWER, 2));
   plants.push_back(new PeaShooter(0, 0));
   plants.push_back(new PeaShooter(1, 0));
   plants.push_back(new PeaShooter(2, 0));

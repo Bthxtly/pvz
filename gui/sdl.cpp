@@ -6,7 +6,6 @@
 #include <cstddef>
 #include <iostream>
 #include <string>
-#include <vector>
 
 SDL_Window *gWindow = NULL;
 
@@ -207,8 +206,8 @@ void display() {
   render_sun();
 
   // Render cards
-  for (size_t i = 0; i != cards.size();) {
-    cards[i]->render(++i); // correct real place to render
+  for (auto card : cards) {
+    card->render();
   }
 
   // Render plants

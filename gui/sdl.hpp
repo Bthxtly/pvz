@@ -1,13 +1,16 @@
 #ifndef INCLUDE_GUI_SDL_HPP
 #define INCLUDE_GUI_SDL_HPP
 
-#include "../bullets/bullet.hpp"
-#include "../misc/sunshine.hpp"
 #include "../plants/plant.hpp"
 #include "../zombies/zombie.hpp"
 
 #include "../constants/plants.hpp"
 #include "../constants/zombies.hpp"
+
+#include "../bullets/bullet.hpp"
+
+#include "../misc/card.hpp"
+#include "../misc/sunshine.hpp"
 
 #include <SDL2/SDL.h>
 #include <SDL2/SDL_image.h>
@@ -40,7 +43,7 @@ extern LTexture gZombieTexture[ZOMBIE_SUM];
 extern LTexture gBulletTexture;
 extern LTexture gSunshineTexture;
 
-extern std::vector<Plant *> cards;
+extern std::vector<Card *> cards;
 extern std::vector<Plant *> plants;
 extern std::vector<Zombie *> zombies;
 extern std::vector<Bullet *> bullets;

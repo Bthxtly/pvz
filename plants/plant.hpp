@@ -27,9 +27,6 @@ public:
   // Shows the plant on the grass
   void render();
 
-  // Shows the plant on the cards
-  void render(int index);
-
   bool isAlive();
 
 protected:
