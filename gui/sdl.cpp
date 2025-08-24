@@ -4,6 +4,7 @@
 #include "../constants/ui.hpp"
 
 #include <cstddef>
+#include <cstdio>
 #include <iostream>
 #include <string>
 
@@ -32,6 +33,7 @@ LTexture gSunshineTexture;
 
 // Text textures
 LTexture gSunTextTexture;
+LTexture gCostTexture[cardWidth * cardHeight];
 
 bool init() {
   // Initialize SDL
@@ -193,6 +195,7 @@ void close() {
 
 // private function used by dispaly()
 void render_sun();
+void render_cost();
 
 void display() {
   // Clear screen
@@ -205,10 +208,11 @@ void display() {
   // Render current value of sunshine
   render_sun();
 
-  // Render cards
+  // Render cards with costs
   for (auto card : cards) {
     card->render();
   }
+  render_cost();
 
   // Render plants
   for (auto plant : plants) {
@@ -242,10 +246,30 @@ void render_sun() {
   gSunTextTexture.addRenderer(gRenderer);
   if (!gSunTextTexture.loadFromRenderedText(std::to_string(sun), gFont,
                                             textColor))
-    printf("Faild to render sun text");
+    printf("Failed to render sun text");
 
   int x = cardOriginX + (cardWidthSize - gSunTextTexture.getWidth()) / 2;
   int y = cardOriginY + cardIconHeight +
           (cardLableHeight - gSunTextTexture.getHeight()) / 2;
   gSunTextTexture.render(x, y);
+}
+
+void render_cost() {
+  SDL_Color textColor = {0, 0, 0}; // black
+
+  int x, y;
+
+  for (size_t i = 0; i < cards.size(); ++i) {
+    auto &texture = gCostTexture[i];
+    texture.addRenderer(gRenderer);
+    if (!texture.loadFromRenderedText(std::to_string(cards[i]->getCost()),
+                                      gFont, textColor))
+      printf("Failed to render cost text");
+
+    x = cardOriginX + cardWidthSize * (i + 1) +
+        (cardWidthSize - texture.getWidth()) / 2;
+    y = cardOriginY + cardIconHeight +
+        (cardLableHeight - gSunTextTexture.getHeight()) / 2;
+    texture.render(x, y);
+  }
 }
