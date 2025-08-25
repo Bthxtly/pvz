@@ -136,9 +136,8 @@ bool logic() {
           int gridX = (x - grassOriginX) / grassSize;
           int gridY = (y - grassOriginY) / grassSize;
           plants.push_back(createPlant(selection->getType(), gridX, gridY));
-        } else {
-          selection = NULL;
         }
+        selection = NULL;
       }
     }
 
